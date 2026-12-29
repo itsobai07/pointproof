@@ -22,7 +22,7 @@ Nothing to install and no dependencies. It uses the Chrome, Edge or Chromium you
 - Buttons, links and fields that can never be pressed, and **what is lying on top of them**
 - Buttons that run away or tremble when you point at them
 - Arabic text whose letters are pulled apart by spacing, or that reads in the wrong direction
-- Arabic web fonts whose letters [fall apart on iPhone and Mac](docs/arabic-fonts.md) but look fine on Windows
+- Arabic web fonts whose letters [fall apart on an iPhone](docs/arabic-fonts.md) but look fine on a computer
 
 **Worth a look**
 

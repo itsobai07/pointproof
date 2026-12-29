@@ -19,7 +19,7 @@ Exit code: 0 nothing serious, 1 a visitor would get stuck, 2 the check itself fa
 const RULES = {
   covered: ['Can not be pressed', true, (p) => (p.by === 'itself' ? 'it ignores the mouse (pointer-events: none)' : `covered by ${p.by}`)],
   moves: ['Runs away from the mouse', true, () => 'the pointer keeps losing it while standing still'],
-  font: ['Arabic letters fall apart on Apple devices', true, () => 'the font does not list Arabic, so iPhone and Mac do not join its letters. Windows looks fine.\n        How to fix it: https://github.com/itsobai07/pointproof/blob/main/docs/arabic-fonts.md'],
+  font: ['Arabic letters fall apart on an iPhone', true, () => 'the font does not list Arabic, so an iPhone does not join its letters. A computer shows them correctly.\n        How to fix it: https://github.com/itsobai07/pointproof/blob/main/docs/arabic-fonts.md'],
   spacing: ['Arabic letters pulled apart', true, (p) => `letter-spacing on ${p.what}`],
   direction: ['Arabic page that reads from left to right', true, (p) => p.examples[0]],
   plus: ['Plus sign on the wrong side of a phone number', false, (p) => `wrap it in <bdi dir="ltr"> (${p.what})`],

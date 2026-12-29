@@ -1,0 +1,9 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>iphone</title>
+<!-- Opened on a simulated iPhone by test/iphone.test.js. It measures the same word in both fonts and sends the widths back. -->
+<style>@font-face{font-family:A;src:url(handjet-as-published.woff2)}@font-face{font-family:B;src:url(handjet-fixed.woff2)}body{margin:0;padding:40px 20px;font-size:52px;line-height:1.5}span{white-space:nowrap}</style>
+<p><span style="font-family:A">ببب</span></p><p><span style="font-family:B">ببب</span></p><p><span style="font-family:B">ب&zwnj;ب&zwnj;ب</span></p>
+<script>
+Promise.all(['A', 'B'].map((f) => document.fonts.load(`52px ${f}`, 'ببب'))).then(
+  () => [...document.querySelectorAll('span')].map((s) => Math.round(s.getBoundingClientRect().width)), (e) => String(e),
+).then((widths) => fetch('/result', { method: 'POST', body: JSON.stringify(widths) }));
+</script></html>
