@@ -9,7 +9,7 @@
 npx github:itsobai07/pointproof https://your-site.com
 ```
 
-<p align="center"><img src="docs/images/demo.png" alt="pointproof checks a small flower shop. It reports that the button Place the order is covered by the cookie bar, and that the gift button runs away from the mouse. Beside it, the shop on a phone with the covered button marked in red." width="100%"></p>
+<p align="center"><img src="docs/images/pointproof.webp" alt="A pointer presses the Order button of a small flower shop and nothing happens. Seen from the side, a sheet of glass lies on top of the page. The glass is taken away and the button turns green." width="100%"></p>
 
 My own site looked finished. Every test passed. Then I tried to click a slider and nothing happened: an invisible box lay on top of it. Tests usually press a button from the inside, so they never notice what is in front of it. pointproof looks at your page the way a visitor does, as a phone and as a desktop.
 
