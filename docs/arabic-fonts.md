@@ -41,4 +41,4 @@ font.save("my-font-fixed.woff2")
 
 Check the font's licence first. The SIL Open Font License allows changes, but may ask you to use another name. Tell the font's authors as well, so the next person does not need this page.
 
-This repository keeps one such font, before and after, in [`test/pages`](../test/pages). A test compares the two in real Safari.
+This repository keeps one such font, before and after, in [`test/pages`](../test/pages). A [separate workflow](../.github/workflows/safari.yml) draws both in real Safari.

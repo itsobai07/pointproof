@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
@@ -18,11 +18,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - if: runner.os == 'macOS'
-        run: sudo safaridriver --enable
       - run: npm test
-      - if: runner.os == 'macOS' && !cancelled()
-        uses: actions/upload-artifact@v4
-        with:
-          name: safari
-          path: safari.png

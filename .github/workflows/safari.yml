@@ -1,0 +1,23 @@
+# The same tests on a Mac, plus the font check in real Safari. Apart from the others, because Macs are often in short supply.
+name: safari
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo safaridriver --enable
+      - run: npm test
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: safari
+          path: safari.png
