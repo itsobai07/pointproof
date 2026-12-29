@@ -26,16 +26,19 @@ test('Safari leaves Arabic letters unjoined unless the font lists Arabic', { ski
       try { id = (await call('POST', 'session', { capabilities: { alwaysMatch: { browserName: 'safari' } } })).sessionId; } catch (e) { if (i > 20) throw e; }
     }
     await call('POST', `session/${id}/url`, { url: `http://127.0.0.1:${server.address().port}/apple.html` });
-    const differ = () => call('POST', `session/${id}/execute/async`, { args: [], script: `
-      const done = arguments[0], text = 'ببب';
+    await new Promise((done) => { setTimeout(done, 3000); });
+    fs.writeFileSync('safari.png', Buffer.from(await call('GET', `session/${id}/screenshot`), 'base64'));
+    const answer = await call('POST', `session/${id}/execute/async`, { args: [], script: `
+      const done = arguments[0], text = 'ببب', state = () => [...document.fonts].map((f) => f.family + ' ' + f.status).join(', ');
+      setTimeout(() => done('no answer in time; ' + state()), 15000);
       Promise.all(['A', 'B'].map((f) => document.fonts.load('100px ' + f, text))).then(() => {
         const draw = (f) => { const c = document.createElement('canvas'); c.width = 700; c.height = 220; const x = c.getContext('2d'); x.font = '100px ' + f; x.fillText(text, 20, 130); return x.getImageData(0, 0, 700, 220).data; };
         const a = draw('A'), b = draw('B'); let n = 0, ink = 0;
         for (let i = 3; i < a.length; i += 4) { if (Math.abs(a[i] - b[i]) > 60) n++; if (b[i] > 60) ink++; }
         done([n, ink]);
-      });` });
-    const [changed, ink] = await differ();
-    fs.writeFileSync('safari.png', Buffer.from(await call('GET', `session/${id}/screenshot`), 'base64'));
+      }).catch((e) => done(String(e) + '; ' + state()));` });
+    assert.ok(Array.isArray(answer), String(answer));
+    const [changed, ink] = answer;
     console.log(`Safari: ${changed} of ${ink} points differ`);
     assert.ok(changed > ink * 0.1, `only ${changed} of ${ink} points differ`);
   } finally {
