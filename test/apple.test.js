@@ -7,7 +7,11 @@ const path = require('path');
 const { spawn } = require('child_process');
 
 test('Safari leaves Arabic letters unjoined unless the font lists Arabic', { skip: process.platform !== 'darwin' || !process.env.CI }, async () => {
-  const server = http.createServer((q, r) => r.writeHead(200, { 'content-type': q.url.endsWith('.html') ? 'text/html' : 'font/woff2' }).end(fs.readFileSync(path.join(__dirname, 'pages', path.basename(q.url)))));
+  const server = http.createServer((q, r) => {
+    const file = path.join(__dirname, 'pages', path.basename(q.url));
+    if (!fs.existsSync(file)) { r.writeHead(404).end(); return; } // Safari also asks for an icon
+    r.writeHead(200, { 'content-type': file.endsWith('.html') ? 'text/html' : 'font/woff2' }).end(fs.readFileSync(file));
+  });
   await new Promise((done) => { server.listen(0, '127.0.0.1', done); });
   const driver = spawn('safaridriver', ['-p', '4460']);
   const call = async (method, where, body) => {
