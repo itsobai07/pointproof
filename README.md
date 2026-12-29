@@ -1,17 +1,19 @@
 # pointproof
 
+![A small robot presses the only button of a cardboard cactus shop, and nothing happens: a big cookie lies on top of it. He takes the cookie away, has a bite, presses again, and his cactus arrives.](docs/images/pointproof.webp)
+
 **Finds the buttons on your website that a real mouse or finger can not press.**
 
 [![tests](https://github.com/itsobai07/pointproof/actions/workflows/test.yml/badge.svg)](https://github.com/itsobai07/pointproof/actions/workflows/test.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+My own site looked finished. Every test passed. Then I tried to click a slider and nothing happened: an invisible box lay on top of it. Tests usually press a button from the inside, so they never notice what is in front of it. pointproof looks at your page the way a visitor does, as a phone and as a desktop.
+
+## Quick start
+
 ```bash
 npx github:itsobai07/pointproof https://your-site.com
 ```
-
-<p align="center"><img src="docs/images/pointproof.webp" alt="A pointer presses the Order button of a small flower shop and nothing happens. Seen from the side, a sheet of glass lies on top of the page. The glass is taken away and the button turns green." width="100%"></p>
-
-My own site looked finished. Every test passed. Then I tried to click a slider and nothing happened: an invisible box lay on top of it. Tests usually press a button from the inside, so they never notice what is in front of it. pointproof looks at your page the way a visitor does, as a phone and as a desktop.
 
 Nothing to install and no dependencies. It uses the Chrome, Edge or Chromium you already have, and needs Node.js 22 or later.
 
