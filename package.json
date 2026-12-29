@@ -1,0 +1,15 @@
+{
+  "name": "pointproof",
+  "version": "0.1.0",
+  "description": "Finds the buttons on your website that a real mouse or finger can not press.",
+  "keywords": ["testing", "accessibility", "clickable", "rtl", "arabic", "overlay", "responsive", "cli"],
+  "homepage": "https://github.com/itsobai07/pointproof",
+  "repository": "github:itsobai07/pointproof",
+  "bugs": "https://github.com/itsobai07/pointproof/issues",
+  "author": "Obai Al Samman (https://obai-sy.com)",
+  "license": "MIT",
+  "bin": { "pointproof": "pointproof.js" },
+  "files": ["pointproof.js", "lib"],
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" }
+}

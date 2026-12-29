@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Rose House</title>
+<!-- A small shop with real faults, to try pointproof on. It looks finished. -->
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 Georgia,serif;color:#2b1a1f;background:#fbf3f1}header{padding:26px 22px 14px}h1{margin:0;font-size:34px;letter-spacing:-.5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 22px;max-width:760px}.item{position:relative;background:#fff;border-radius:14px;padding:14px}
+.art{height:120px;border-radius:10px;background:radial-gradient(circle at 50% 45%,var(--a) 0 22%,var(--b) 23% 34%,transparent 35%),#f4e4e2}
+.item b{display:block;margin-top:10px}.item span{color:#8b6670}.icons{display:flex;gap:4px;margin-top:8px}.icons button{width:18px;height:18px;padding:0;border:0;border-radius:4px;background:#ead2d3;font-size:11px;line-height:18px}
+form{padding:24px 22px 4px;max-width:760px}input{width:100%;padding:13px;border:1px solid #d9bfc1;border-radius:10px;font:inherit;background:#fff}
+.go{width:100%;margin-top:12px;padding:15px;border:0;border-radius:10px;background:#8d2b43;color:#fff;font:inherit;font-weight:700;transition:transform .1s}.gift{display:inline-block;margin:18px 22px 0;padding:12px 18px;border:1px solid #8d2b43;border-radius:10px;background:none;color:#8d2b43;font:inherit;transition:transform .1s}.gift:hover{transform:translateY(-14px)}
+.cookies{position:fixed;inset:auto 0 0;padding:20px 22px;background:#2b1a1f;color:#fbf3f1;font-size:14px}
+</style>
+<header><h1>Rose House</h1>Fresh flowers, tied this morning.</header>
+<div class="grid">
+<div class="item"><div class="art" style="--a:#c33d5a;--b:#7e1f36"></div><b>Garden roses</b><span>$24</span><div class="icons"><button aria-label="Save garden roses">♥</button><button aria-label="Share garden roses">↗</button></div></div>
+<div class="item"><div class="art" style="--a:#f0b64a;--b:#c97a1c"></div><b>Late tulips</b><span>$18</span><div class="icons"><button aria-label="Save late tulips">♥</button><button aria-label="Share late tulips">↗</button></div></div>
+<div class="item"><div class="art" style="--a:#7f9ad9;--b:#4b63a6"></div><b>Cornflowers</b><span>$12</span></div>
+<div class="item"><div class="art" style="--a:#fff;--b:#e4d6c0"></div><b>Daisies</b><span>$9</span></div>
+<div class="item"><div class="art" style="--a:#b86bc4;--b:#7a3c8c"></div><b>Anemones</b><span>$16</span></div>
+<div class="item"><div class="art" style="--a:#f08a6b;--b:#c9573b"></div><b>Ranunculus</b><span>$21</span></div>
+</div>
+<button class="gift">Wrap it as a gift</button>
+<form onsubmit="return false"><input aria-label="Your address" placeholder="Where should we bring them?"><button class="go">Place the order</button></form>
+<div class="cookies">We use cookies to remember your bag.</div></html>

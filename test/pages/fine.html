@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{margin:0;font:16px/1.6 sans-serif}button,a.b{display:inline-block;padding:14px 20px}main{padding:20px}</style><title>fine</title>
+<style>.lift{transition:transform .15s}.lift:hover{transform:scale(1.03)}.rise:hover{transform:translateY(-4px)}.strip{display:flex;overflow-x:auto;width:300px}.strip button{flex:0 0 200px}
+.menu{visibility:hidden;position:absolute}.hide input{position:absolute;opacity:0;width:1px}@keyframes go{to{transform:translateX(120px)}}.runner{animation:go 1s infinite alternate linear}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>
+<main style="height:2000px">
+<p><button class="lift">Grows a little</button> <button class="rise">Rises a little</button> <button aria-label="Close"><svg width="20" height="20"></svg></button></p>
+<p>A sentence with <a href="#x">a link</a> in it is fine, even though the link is low.</p>
+<div class="strip"><button>One</button><button>Two</button><button>Three, swipe to me</button></div>
+<div class="menu"><button>In a closed menu</button></div><a class="sr" href="#main">Skip to content</a>
+<p class="hide"><label style="padding:12px;display:inline-block"><input type="checkbox"> Click the words</label></p>
+<p><a class="b runner" href="#y">Moves by itself</a></p>
+<p><button disabled>Not yet</button></p>
+<div style="height:120px;overflow:auto"><div style="height:400px"></div><button>In a box that scrolls</button></div>
+</main>
