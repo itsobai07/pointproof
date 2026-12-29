@@ -59,7 +59,7 @@ function print(url, results) {
   const paint = (n, text) => (color ? `\x1b[${n}m${text}\x1b[0m` : text);
   console.log(`\n  ${paint(1, 'pointproof')}  ${url}\n`);
   for (const r of results) {
-    console.log(`  ${r.device.padEnd(8)} ${r.width} × ${r.height}   ${r.controls} controls${r.arabic ? ', Arabic text checked' : ''}${r.finished ? '' : paint(33, '   ran out of time before the end of the page, see --time')}`);
+    console.log(`  ${r.device.padEnd(8)} ${r.width} × ${r.height}   ${r.controls} control${r.controls === 1 ? '' : 's'}${r.arabic ? ', Arabic text checked' : ''}${r.finished ? '' : paint(33, '   ran out of time before the end of the page, see --time')}`);
   }
   let serious = 0;
   let minor = 0;
